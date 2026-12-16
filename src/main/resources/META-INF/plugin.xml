@@ -1,0 +1,44 @@
+<idea-plugin>
+    <id>com.ahguldas.envguard</id>
+    <name>EnvGuard — .env Secret Masker &amp; Leak Shield</name>
+    <vendor email="ahguldas@gmail.com" url="https://github.com/ahguldas-byte/envguard-jetbrains">Ahmet Guldas</vendor>
+    <description><![CDATA[
+        <p><strong>Never leak an API key on Zoom, Google Meet, Slack huddles, or screenshots again.</strong></p>
+        <p>EnvGuard visually masks <code>.env</code> secret values inside IntelliJ IDEA, PyCharm, WebStorm, PhpStorm, GoLand, and Rider without modifying your files — plus generates safe <code>.env.example</code> templates and scans workspaces for accidentally hardcoded credentials.</p>
+        <h3>Free Features</h3>
+        <ul>
+            <li><strong>1-Click .env Secret Masking (Ctrl+Alt+M):</strong> Automatically folds and masks values in <code>.env</code>, <code>.env.local</code>, and <code>.env.production</code> files with clean visual placeholders.</li>
+            <li><strong>Safe .env.example Generator:</strong> Strips all real secret values while preserving comments and safe defaults.</li>
+        </ul>
+        <h3>Pro Features ($19/year via Polar.sh)</h3>
+        <ul>
+            <li><strong>Workspace Secret Leak Scanner:</strong> Scans project source files for hardcoded AWS, Stripe, OpenAI, Anthropic, GitHub, Slack, Shopify, Polar, private key, and database password leaks.</li>
+        </ul>
+    ]]></description>
+    <change-notes><![CDATA[
+        <p><strong>1.0.0</strong> — Initial release with automatic .env secret masking, toggle shortcut (Ctrl+Alt+M), safe .env.example generator, and Pro Workspace Secret Leak Scanner.</p>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <lang.foldingBuilder language="TEXT" implementationClass="com.ahguldas.envguard.EnvGuardFoldingBuilder"/>
+        <applicationService serviceImplementation="com.ahguldas.envguard.EnvGuardStateService"/>
+    </extensions>
+
+    <actions>
+        <group id="EnvGuard.Menu" text="EnvGuard" description="EnvGuard .env Secret Masker &amp; Leak Shield" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="EnvGuard.ToggleMask" class="com.ahguldas.envguard.ToggleEnvMaskAction"
+                    text="Toggle .env Secret Masking" description="Mask or reveal secret values in open .env editors">
+                <keyboard-shortcut keymap="$default" first-keystroke="control alt M"/>
+            </action>
+            <action id="EnvGuard.GenerateExample" class="com.ahguldas.envguard.GenerateEnvExampleAction"
+                    text="Generate Safe .env.example" description="Create a clean .env.example with all secrets stripped"/>
+            <action id="EnvGuard.ScanLeaks" class="com.ahguldas.envguard.ScanWorkspaceLeaksAction"
+                    text="Scan Project for Leaked Secrets (Pro)" description="Scan project files for hardcoded API keys &amp; passwords"/>
+            <action id="EnvGuard.ActivatePro" class="com.ahguldas.envguard.ActivateProAction"
+                    text="Activate EnvGuard Pro License ($19/yr)" description="Enter your Polar.sh license key"/>
+        </group>
+    </actions>
+</idea-plugin>
