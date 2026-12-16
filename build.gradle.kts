@@ -24,7 +24,7 @@ dependencies {
 intellijPlatform {
     pluginConfiguration {
         id = "com.ahguldas.envguard"
-        name = "EnvGuard — .env Secret Masker & Leak Shield"
+        name = "EnvGuard - .env Secret Masker & Leak Shield"
         version = project.version.toString()
         ideaVersion {
             sinceBuild = "241"

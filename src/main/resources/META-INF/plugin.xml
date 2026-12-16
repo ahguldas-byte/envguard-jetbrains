@@ -1,6 +1,6 @@
 <idea-plugin>
     <id>com.ahguldas.envguard</id>
-    <name>EnvGuard — .env Secret Masker &amp; Leak Shield</name>
+    <name>EnvGuard - .env Secret Masker &amp; Leak Shield</name>
     <vendor email="ahguldas@gmail.com" url="https://github.com/ahguldas-byte/envguard-jetbrains">Ahmet Guldas</vendor>
     <description><![CDATA[
         <p><strong>Never leak an API key on Zoom, Google Meet, Slack huddles, or screenshots again.</strong></p>
